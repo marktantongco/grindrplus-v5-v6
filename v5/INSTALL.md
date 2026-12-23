@@ -10,10 +10,24 @@ GrindrPlus 5.0.1 module already embedded at
 - ~365 MB free storage
 - `adb` on the computer
 
+## Get `base.apk` first
+
+`base.apk` is 182 MB, above GitHub's 100 MB file limit, so it is a **release asset**,
+not a file in this folder. Download it from the Releases page:
+
+<https://github.com/marktantongco/grindrplus-v5-v6/releases/tag/v5-v6-builds>
+
+Check it against `SHA256SUMS.txt` before installing:
+
+```bash
+sha256sum base.apk   # expect 225354e6ec285c771ea0ed9917adf255e70014b7aec66f501b47ce69cbb60e68
+```
+
 ## Install (base + splits, in one command)
 
 The APK set is **split**: one base plus the arm64 ABI split and the xxhdpi density
-split. Installing `base.apk` alone fails with `INSTALL_FAILED_MISSING_SPLIT`.
+split (both in `splits/`). Installing `base.apk` alone fails with
+`INSTALL_FAILED_MISSING_SPLIT`.
 
 ```bash
 adb install-multiple -r base.apk splits/split_config.arm64_v8a.apk splits/split_config.xxhdpi.apk
@@ -47,8 +61,14 @@ adb shell 'chmod 600 /data/user/0/com.grindrapp.android/cache/lspatch/com.grindr
 set to Manila). Push it **before** first launch: the module reads config at init and
 refuses to write later if the initial load failed.
 
-## Also in this folder
+## Also on the release page
 
-`grindrplus-working-install-v5.zip` is the earlier full package (installer script,
-checksums, tool survey, logs). Use it if you want the scripted flow instead of the
-commands above.
+`grindrplus-working-install-v5.zip` (269 MB) is the earlier full package: installer
+script, checksums, tool survey, logs, screenshots. Also a release asset. Use it if you
+want the scripted flow instead of the commands above.
+
+## Files in this folder
+
+- `splits/` — the two split APKs
+- `module-grindrplus-5.0.1-patched.apk` — the patched module, for updating an install
+- `grindrplus.json.template` — tested config baseline
