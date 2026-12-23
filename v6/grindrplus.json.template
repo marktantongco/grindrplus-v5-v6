@@ -1,0 +1,137 @@
+{
+  "clones": {
+    "com.grindrapp.android": {
+      "hooks": {
+        "Allow screenshots": {
+          "description": "Allow screenshots in Grindr; archive and verification protections stay enabled",
+          "enabled": true
+        },
+        "Anti Block": {
+          "description": "Notifies you when someone blocks or unblocks you",
+          "enabled": false
+        },
+        "Anti Detection": {
+          "description": "Hides root, emulator, installer source, and environment detections",
+          "enabled": true
+        },
+        "Assignments interceptor": {
+          "description": "Spoof server feature flag assignments",
+          "enabled": true
+        },
+        "Ban management": {
+          "description": "Provides comprehensive ban management tools (detailed ban info, etc.)",
+          "enabled": false
+        },
+        "Chat indicators": {
+          "description": "Don't show chat markers / indicators to others",
+          "enabled": false
+        },
+        "Chat terminal": {
+          "description": "Create a chat terminal to execute commands",
+          "enabled": false
+        },
+        "Disable analytics": {
+          "description": "Disable Grindr analytics, ad SDKs, and tracking (data collection)",
+          "enabled": false
+        },
+        "Disable boosting": {
+          "description": "Get rid of all upsells related to boosting",
+          "enabled": false
+        },
+        "Disable shuffle": {
+          "description": "Forcefully disable the shuffle feature",
+          "enabled": false
+        },
+        "Disable updates": {
+          "description": "Update the app on the server request. Should always be kept enabled.",
+          "enabled": true
+        },
+        "Video calls": {
+          "description": "Allow video calls on empty chats",
+          "enabled": false
+        },
+        "Enable unlimited": {
+          "description": "Enable Grindr Unlimited features",
+          "enabled": false
+        },
+        "Expiring media": {
+          "description": "Save accessible photos and videos to G+.",
+          "enabled": false
+        },
+        "Feature granting": {
+          "description": "Grant all Grindr features",
+          "enabled": false
+        },
+        "Flush session": {
+          "description": "Allows instant session refresh after teleporting.",
+          "enabled": false
+        },
+        "Location spoofer": {
+          "description": "Spoof your location",
+          "enabled": true
+        },
+        "Notification Alerts": {
+          "description": "Disable all Grindr warnings related to notifications",
+          "enabled": false
+        },
+        "Online indicator": {
+          "description": "Customize online indicator duration",
+          "enabled": false
+        },
+        "Profile details": {
+          "description": "Add extra fields and details to profiles",
+          "enabled": false
+        },
+        "Profile views": {
+          "description": "Don't let others know you viewed their profile",
+          "enabled": false
+        },
+        "Quick block": {
+          "description": "Ability to block users quickly",
+          "enabled": false
+        },
+        "Timber Logging": {
+          "description": "Records native log severity without private message contents",
+          "enabled": false
+        },
+        "Unlimited albums": {
+          "description": "Save and verify accessible album media before removal. Off: normal Grindr removal without saving.",
+          "enabled": false
+        },
+        "Unlimited profiles": {
+          "description": "Allow unlimited profiles",
+          "enabled": false
+        },
+        "Unlock Explorer": {
+          "description": "Unlock all profiles in Explorer",
+          "enabled": false
+        },
+        "Status Dialog": {
+          "description": "Check whether GrindrPlus is alive or not",
+          "enabled": false
+        },
+        "Local saved phrases": {
+          "description": "Save unlimited phrases locally",
+          "enabled": true
+        }
+      },
+      "tasks": {
+        "Always Online": {
+          "description": "Periodically refreshes profiles while GrindrPlus is active in this build. Android may delay background runs.",
+          "enabled": false
+        }
+      },
+      "spoofed_version_name": "26.24.0",
+      "spoofed_version_code": "195444",
+      "current_location": "14.5995,120.9842",
+      "current_location_name": "Manila",
+      "forced_coordinates": ""
+    }
+  },
+  "analytics": false,
+  "gplus_version_code": 635,
+  "feature_flags_policy_version": 3,
+  "last_news_fetch_ms": 1797774150472,
+  "last_push_id": "901794519291086",
+  "first_launch": false
+}

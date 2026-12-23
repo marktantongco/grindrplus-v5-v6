@@ -1,0 +1,38 @@
+flowchart TD
+    A[User: install module APK] --> B[adb install -r GrindrPlus-6.0.0-beta.55-patched.apk]
+    B --> C[Open LSPatch manager]
+    C --> D[Select stock Grindr 26.0.1]
+    D --> E[Embed com.grindrplus module, Local mode]
+    E --> F[LSPatch repacks Grindr with module]
+    F --> G[Launch patched Grindr]
+    G --> H[LSPatch-SigBypass replaces signature info]
+    H --> I[LSPAppComponentFactoryStub.bootstrap]
+    I -->|first launch| J[ExceptionInInitializerError - relaunch]
+    I --> K[Load module classes]
+    K --> L[XposedLoader.handleLoadPackage]
+    L --> M[GrindrPlus.init]
+    M --> N[Bridge connect]
+    N --> O[Config.initialize]
+    O --> P[checkVersionCodes 26.0.1]
+    P --> Q[initializeCore]
+    Q --> R[HookManager.registerHooks]
+    R --> S{per-hook isHookEnabled}
+    S -->|enabled| T[hook.init]
+    S -->|disabled| U[log and skip]
+    T --> V[AssignmentsInterceptor reentrant guard]
+    V --> W[interceptResponse gate]
+    T --> X[archive subsystem 547 files]
+    X --> Y[AlbumRemovalProtection]
+    Y --> Z[save to archive store]
+    Z --> AA{verify archive row}
+    AA -->|verified| AB[allow server removal]
+    AA -->|unverified| AC[AlbumRemovalFallbackDialog]
+    T --> AD[NativeLocationProviderHooks]
+    AD --> AE[NativeLocationProviderGuard]
+    T --> AF[StartupCascadePrivacy]
+    T --> AG[GoogleAuthDiagnostics / GoogleBrowserSignIn]
+    W --> AH[Grindr home + chat UI]
+    AB --> AH
+    AE --> AH
+    AF --> AH
+    AG --> AH

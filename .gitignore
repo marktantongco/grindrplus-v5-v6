@@ -1,0 +1,5 @@
+*.apk.bak
+*.tmp
+.DS_Store
+v5/base.apk
+v5/grindrplus-working-install-v5.zip

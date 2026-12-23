@@ -1,0 +1,40 @@
+flowchart TD
+    A[User: install-multiple base + 2 splits] --> B[Android PackageManager]
+    B --> C[base.apk contains assets/lspatch/*]
+    C --> D[LSPatch loader.dex runs on app start]
+    D --> E[LSPatch-SigBypass replaces signature info]
+    E --> F[LSPAppComponentFactoryStub.bootstrap]
+    F -->|first launch| G[ExceptionInInitializerError - relaunch]
+    F --> H[Unpack embedded module to
+cache/lspatch/com.grindrplus/*.apk]
+    H --> I[Load com.grindrplus module classes]
+    I --> J[XposedLoader.handleLoadPackage]
+    J --> K[spoofSignatures + sslUnpinning]
+    K --> L[Application.attach AFTER]
+    L --> M[GrindrPlus.init]
+    M --> N[Bridge connect to manager service]
+    N --> O[Config.initialize from
+/sdcard/Android/data/com.grindrplus/files/grindrplus.json]
+    O --> P[checkVersionCodes 26.0.1]
+    P --> Q[initializeCore]
+    Q --> R[HookManager.registerHooks]
+    R --> S{per-hook isHookEnabled}
+    S -->|enabled| T[hook.init 28 hooks]
+    S -->|disabled| U[log and skip]
+    T --> V[AssignmentsInterceptor reentrant guard]
+    V --> W[interceptResponse: gate feature flags]
+    T --> X[LocalSavedPhrases proxy]
+    X --> Y{POST v4/chat/message/unsend}
+    Y -->|402 Fail| Z[fabricate g10.a$b Success]
+    Y -->|200| AA[pass through]
+    T --> AB[UnlimitedAlbums removal]
+    AB --> AC{dao.getAlbumContent empty?}
+    AC -->|no content| AD[keep album, retry later]
+    AC -->|has content| AE[deleteAlbum]
+    T --> AF[LocationSpoofer current_location]
+    AF --> AG[HostLocationPolicy SPOOF snapshot]
+    AG --> AH[StartupLocationProtection geohash rewrite]
+    W --> AI[Grindr home + chat UI]
+    Z --> AI
+    AE --> AI
+    AH --> AI
